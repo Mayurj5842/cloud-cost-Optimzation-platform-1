@@ -1,0 +1,69 @@
+/* Dashboard styles for CloudCostAI */
+:root{
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 72px;
+  --bg: #f6f8fb;
+  --card-bg: #fff;
+  --muted: #6b7280;
+  --accent: #2563EB;
+}
+
+.cc-dashboard{
+  display:flex;
+  min-height:100vh;
+  background:var(--bg);
+}
+
+.cc-sidebar{
+  width:var(--sidebar-width);
+  background:linear-gradient(180deg,#0f172a,#1e3a8a);
+  color:#fff;
+  padding:24px 18px;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:width .22s ease;
+}
+
+.cc-sidebar.collapsed{ width:var(--sidebar-collapsed) }
+.cc-sidebar .cc-brand{ font-weight:700; font-size:18px; margin-bottom:18px }
+.cc-sidebar .cc-nav{ display:flex; flex-direction:column; gap:12px }
+.cc-sidebar .cc-nav a{ color:rgba(255,255,255,0.8); text-decoration:none; padding:8px 12px; border-radius:8px }
+.cc-sidebar .cc-nav a.active, .cc-sidebar .cc-nav a:hover{ background:rgba(255,255,255,0.06); color:#fff }
+.cc-sidebar .cc-footer{ font-size:12px; color:rgba(255,255,255,0.6) }
+
+.cc-main{ flex:1; display:flex; flex-direction:column }
+.cc-navbar{ height:64px; display:flex; align-items:center; padding:0 20px; background:#fff; border-bottom:1px solid #e6e9ee; gap:12px }
+.cc-toggle{ background:transparent; border:none; font-size:20px; cursor:pointer }
+.cc-actions{ margin-left:auto; display:flex; gap:8px; align-items:center }
+.cc-ghost{ background:transparent; border:0; padding:8px; cursor:pointer }
+.cc-avatar{ background:var(--accent); color:#fff; padding:8px 12px; border-radius:8px; border:none }
+
+.cc-content{ padding:20px 28px }
+
+.cc-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:18px }
+.cc-stat-card{ background:var(--card-bg); border-radius:12px; padding:18px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 6px 20px rgba(16,24,40,0.06) }
+.cc-card-title{ color:var(--muted); font-size:13px }
+.cc-card-value{ font-weight:700; font-size:20px; margin-top:6px }
+.cc-card-icon{ font-size:20px; margin-left:10px }
+.cc-card-delta.pos{ color:#10B981; font-weight:600 }
+.cc-card-delta.neg{ color:#EF4444; font-weight:600 }
+
+.cc-charts{ display:flex; gap:16px; flex-wrap:wrap }
+.cc-charts .cc-card{ background:var(--card-bg); border-radius:12px; padding:16px; flex:1 1 600px; box-shadow:0 6px 20px rgba(16,24,40,0.06) }
+.cc-charts h3{ margin:0 0 10px 0 }
+
+.muted{ color: var(--muted); }
+
+/* Responsive */
+@media (max-width: 1024px){
+  .cc-stats{ grid-template-columns:repeat(2,1fr) }
+  .cc-sidebar{ display:none }
+  .cc-dashboard.sidebar-collapsed .cc-sidebar{ display:none }
+}
+
+@media (max-width: 600px){
+  .cc-stats{ grid-template-columns:1fr }
+  .cc-charts .cc-card{ flex:1 1 100% }
+}
